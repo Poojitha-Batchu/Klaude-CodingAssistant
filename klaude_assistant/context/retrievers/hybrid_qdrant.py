@@ -17,14 +17,18 @@ RETRIEVAL_MODE_MAP = {
 }
 
 
-def retrieve(query: str, k: int = 5) -> list[dict]:
+def retrieve(query: str, k: int = 5, mode: str | None = None) -> list[dict]:
    """
-   Retrieve top-k chunks using dense, sparse, or hybrid mode — controlled by config.
+   Retrieve top-k chunks using dense, sparse, or hybrid mode.
+
+   mode overrides the configured retrieval mode when supplied.
    """
    embedder = get_embedder()
    collection_name = config["qdrant"]["collection_name"]
-   mode = config["vector_store"].get("retrieval_mode", "hybrid")
-   retrieval_mode = RETRIEVAL_MODE_MAP.get(mode, RetrievalMode.HYBRID)
+   mode = mode or config["vector_store"].get("retrieval_mode", "hybrid")
+   if mode not in RETRIEVAL_MODE_MAP:
+       raise ValueError(f"Unsupported Qdrant retrieval mode: {mode}")
+   retrieval_mode = RETRIEVAL_MODE_MAP[mode]
 
 
    vector_store = QdrantVectorStore.from_existing_collection(

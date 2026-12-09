@@ -6,6 +6,9 @@ from klaude_assistant.context.indexers.code_parser import parse_file, get_source
 from klaude_assistant.llm.factory import get_embedder
 from klaude_assistant.observability.logger import get_logger
 
+# from dotenv import load_dotenv
+# load_dotenv()
+
 logger = get_logger(__name__)
 
 # ------------------------------------------------------------------
@@ -216,3 +219,7 @@ def show_index(collection: chromadb.Collection) -> None:
         console.print(f"  Lines    : {meta['start_line']} - {meta['end_line']}")
         console.print(f"  Embedding: [{', '.join(f'{v:.4f}' for v in emb[:5])}...] ({len(emb)} dims)")
         console.print(f"  Code     :\n[dim]{doc[:300]}[/dim]\n")
+
+
+# if __name__ == "__main__":
+#     index_codebase("D:\\Personal_Projects\\AgentiAiSystemDesign_Educosys\\AgenticAISystemDesign-main\\capstone_project\\klaude_assistant")

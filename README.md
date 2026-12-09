@@ -107,6 +107,10 @@ The current working directory matters: it determines which files are indexed,
 where relative `.klaude/` paths are created, and which directory the
 filesystem MCP server can access.
 
+Application logs and terminal output are saved under `logs/` in the current
+working directory. Each run creates a file named
+`klaude_YYYY-MM-DD_HH-MM-SS-microseconds.log`.
+
 ## Interactive commands
 
 | Command | Description |
@@ -165,6 +169,26 @@ A watchdog observer monitors the project during a run. Supported file changes
 are debounced and indexed; deletions remove stale chunks. The watcher also
 invalidates semantic-cache entries for the repository so later questions do
 not reuse answers based on an outdated codebase.
+
+## RAG evaluations
+
+The evaluation runners use the configured LLM judge to score without requiring
+reference answers:
+
+```powershell
+poetry run python -m klaude_assistant.evals.run_retriever_evals
+poetry run python -m klaude_assistant.evals.run_generation_evals
+poetry run python -m klaude_assistant.evals.run_rag_pipeline_evals
+```
+
+Retriever evaluation scores each returned chunk for relevance and reports mean
+scores. Semantic mode evaluates semantic retrieval; hybrid mode separately
+evaluates dense semantic and sparse lexical Qdrant retrieval. Generation
+evaluation accepts a question and retrieved context chunks, generates an
+answer, then scores relevance, groundedness, and completeness. The pipeline
+runner performs retrieval, generation, and both evaluations in one run.
+Scores are LLM-judge estimates on a 0–10 scale, not objective benchmark
+measurements.
 
 ## Conversation memory and persistence
 

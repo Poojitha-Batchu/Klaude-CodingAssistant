@@ -14,8 +14,8 @@ tasks:
 
 llm:
  provider: gemini
- model: gemini-3.5-flash-lite
- judge_model: gemini-3.5-flash-lite  # cheaper model used only for LLM-as-judge
+ model: gemini-3.1-flash-lite
+ judge_model: gemini-3.1-flash-lite  # cheaper model used only for LLM-as-judge
 
 skills:
  skills_dir: .klaude/skills
