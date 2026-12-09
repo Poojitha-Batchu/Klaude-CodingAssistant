@@ -1,0 +1,6 @@
+-- To run in our project:
+1. Python -m pipx install   - in global cmd
+2. Python -m pipx install . (dot) - in klaude_assistant path terminal
+3. python -m pipx list - will get “klaude_assistant.exe”
+4. For window- run this in sample project path folder
+for /f "delims=" %V in ('poetry -C "D:\Personal_Projects\AgentiAiSystemDesign_Educosys\AgenticAISystemDesign-main\capstone_project" env info --path') do call "%V\Scripts\activate.bat"

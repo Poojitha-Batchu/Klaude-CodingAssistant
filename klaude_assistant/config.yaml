@@ -1,0 +1,43 @@
+embeddings:
+ provider: gemini             
+ model: gemini-embedding-001
+ dims: 1536
+
+semantic_cache:
+ enabled: true
+ redis_url: redis://localhost:6379
+ threshold: 0.85
+ ttl: 86400
+
+tasks:
+ db_path: .klaude/tasks.db
+
+llm:
+ provider: gemini
+ model: gemini-3.5-flash-lite
+ judge_model: gemini-3.5-flash-lite  # cheaper model used only for LLM-as-judge
+
+skills:
+ skills_dir: .klaude/skills
+
+memory:
+ db_path: .klaude/memory/memory.db
+ summarize_at_tokens: 4000
+ keep_last_messages: 20
+
+chromadb:
+ persist_dir: .klaude/chromadb/
+ collection_name: codebase
+
+rag:
+ mode: semantic           # semantic | hybrid
+
+vector_store:
+ provider: chroma
+ retrieval_mode: dense  # dense | sparse | hybrid
+
+vector_store:
+ provider: chroma
+
+qdrant:
+ collection_name: klaude_assiatant
